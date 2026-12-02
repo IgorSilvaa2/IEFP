@@ -12,7 +12,7 @@ public class AlunoDAO {
     VALUES (?, ?, ?)
     """;
 
-        try (Connection con = Conector_BD.ligar(); PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = Conector_BD.ligar(); PreparedStatement ps = con.prepareStatement(sql)){
 
             ps.setString(1, a.getNome());
             ps.setString(2, a.getEmail());
