@@ -3,7 +3,7 @@ package calculadora2;
 public class Calculadora extends javax.swing.JPanel {
 
     Double Numero1, Numero2, Resultadoigual;
-    String[] numeros = new String[10];
+    private StringBuilder expressao = new StringBuilder();
     String op;
 
     public Calculadora() {
@@ -11,12 +11,12 @@ public class Calculadora extends javax.swing.JPanel {
 
     }
 
-    private void IntroduzNumeros(String t) {
+    private void adicionarExpressao(String p) {
         if (Resultado.getText().equals("Erro")) {
-            Resultado.setText("");
+            expressao.setLength(0);
         }
-        String numeros = Resultado.getText() + t;
-        Resultado.setText(numeros);
+        expressao.append(p);
+        Resultado.setText(expressao.toString());
     }
 
     public static void main(String[] args) {
@@ -276,43 +276,43 @@ public class Calculadora extends javax.swing.JPanel {
     }//GEN-LAST:event_BSActionPerformed
 
     private void Digito7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Digito7ActionPerformed
-        IntroduzNumeros("7");
+        adicionarExpressao("7");
     }//GEN-LAST:event_Digito7ActionPerformed
 
     private void Digito8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Digito8ActionPerformed
-        IntroduzNumeros("8");
+        adicionarExpressao("8");
     }//GEN-LAST:event_Digito8ActionPerformed
 
     private void Digito9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Digito9ActionPerformed
-        IntroduzNumeros("9");// TODO add your handling code here:
+        adicionarExpressao("9");// TODO add your handling code here:
     }//GEN-LAST:event_Digito9ActionPerformed
 
     private void Digito4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Digito4ActionPerformed
-        IntroduzNumeros("4");// TODO add your handling code here:
+        adicionarExpressao("4");// TODO add your handling code here:
     }//GEN-LAST:event_Digito4ActionPerformed
 
     private void Digito5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Digito5ActionPerformed
-        IntroduzNumeros("5");// TODO add your handling code here:
+        adicionarExpressao("5");// TODO add your handling code here:
     }//GEN-LAST:event_Digito5ActionPerformed
 
     private void Digito6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Digito6ActionPerformed
-        IntroduzNumeros("6");// TODO add your handling code here:
+        adicionarExpressao("6");// TODO add your handling code here:
     }//GEN-LAST:event_Digito6ActionPerformed
 
     private void Digito1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Digito1ActionPerformed
-        IntroduzNumeros("1");// TODO add your handling code here:
+        adicionarExpressao("1");// TODO add your handling code here:
     }//GEN-LAST:event_Digito1ActionPerformed
 
     private void Digito2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Digito2ActionPerformed
-        IntroduzNumeros("2");// TODO add your handling code here:
+        adicionarExpressao("2");// TODO add your handling code here:
     }//GEN-LAST:event_Digito2ActionPerformed
 
     private void Digito3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Digito3ActionPerformed
-        IntroduzNumeros("3");// TODO add your handling code here:
+        adicionarExpressao("3");// TODO add your handling code here:
     }//GEN-LAST:event_Digito3ActionPerformed
 
     private void Digito0ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Digito0ActionPerformed
-        IntroduzNumeros("0");// TODO add your handling code here:
+        adicionarExpressao("0");// TODO add your handling code here:
     }//GEN-LAST:event_Digito0ActionPerformed
 
     private void btnPontoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPontoActionPerformed
@@ -323,7 +323,6 @@ public class Calculadora extends javax.swing.JPanel {
 
     private void btnMaisActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMaisActionPerformed
         if (!Resultado.getText().isEmpty()) {
-
             Numero1 = Double.parseDouble(Resultado.getText());
             Resultado.setText("");
             op = "+";
@@ -364,7 +363,7 @@ public class Calculadora extends javax.swing.JPanel {
     }//GEN-LAST:event_CActionPerformed
 
     private void ResultadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ResultadoActionPerformed
-        // TODO add your handling code here:
+
     }//GEN-LAST:event_ResultadoActionPerformed
 
     private void MMActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MMActionPerformed

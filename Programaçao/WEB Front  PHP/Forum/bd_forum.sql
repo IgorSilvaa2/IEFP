@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 13/11/2026 às 18:39
--- Versão do servidor: 10.11.16-MariaDB
--- Versão do PHP: 8.5.12
+-- Generation Time: Nov 27, 2026 at 08:23 PM
+-- Server version: 10.11.19-MariaDB
+-- PHP Version: 8.5.13
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,13 +18,36 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Banco de dados: `bd_forum`
+-- Database: `bd_forum`
 --
 
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `t_post`
+-- Table structure for table `t_motivo`
+--
+
+CREATE TABLE `t_motivo` (
+  `id` int(11) NOT NULL,
+  `motivo` varchar(20) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `t_motivo`
+--
+
+INSERT INTO `t_motivo` (`id`, `motivo`) VALUES
+(1, 'Utilizador'),
+(2, 'Violência'),
+(3, 'Pornografia'),
+(4, 'Racismo'),
+(5, 'Publicidade'),
+(6, 'Outros');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `t_post`
 --
 
 CREATE TABLE `t_post` (
@@ -37,10 +60,18 @@ CREATE TABLE `t_post` (
   `apagado` int(11) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `t_post`
+--
+
+INSERT INTO `t_post` (`id`, `tema`, `titulo`, `texto`, `foto`, `id_user`, `apagado`) VALUES
+(1, 'Como a inteligência ', 'Como a inteligência artificial está transformando ', 'A inteligência artificial está cada vez mais presente em nossas vidas. Desde assistentes virtuais até ferramentas de criação de conteúdo, essa tecnologia vem transformando a maneira como trabalhamos, estudamos e nos comunicamos. Mas será que estamos preparados para todas essas mudanças?', 'https://images.unsplash.com/photo-1677442136019-21780ecad995', 2, 0),
+(2, 'Lugares para conhece', '5 destinos incríveis para conhecer em Portugal', 'Portugal é um país cheio de paisagens encantadoras, cidades históricas e praias deslumbrantes. Do charme das ruas do Porto às águas cristalinas do Algarve, existem destinos para todos os gostos. Conheça alguns lugares que merecem entrar no seu roteiro de viagem.', 'https://images.unsplash.com/photo-1534008897995-27a23e859048', 11, 0);
+
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `t_resp`
+-- Table structure for table `t_resp`
 --
 
 CREATE TABLE `t_resp` (
@@ -52,10 +83,17 @@ CREATE TABLE `t_resp` (
   `apagado` int(11) NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `t_resp`
+--
+
+INSERT INTO `t_resp` (`id`, `id_post`, `id_user`, `texto`, `foto`, `apagado`) VALUES
+(1, 1, 11, 'Ótimo tema!', 'https://img.magnific.com/vetores-gratis/icone-de-curtir-do-facebook_1017-8081.jpg?semt=ais_hybrid&w=740&q=80', 0);
+
 -- --------------------------------------------------------
 
 --
--- Estrutura para tabela `t_user`
+-- Table structure for table `t_user`
 --
 
 CREATE TABLE `t_user` (
@@ -70,56 +108,69 @@ CREATE TABLE `t_user` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Despejando dados para a tabela `t_user`
+-- Dumping data for table `t_user`
 --
 
 INSERT INTO `t_user` (`id`, `nick`, `nome`, `email`, `data_nasc`, `pass`, `foto`, `apagado`) VALUES
-(1, 'ziboox', 'Igor', 'boxigor@gmail.com', '1996-05-20', '123', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0mcJHjfjfH9jiTS5lM5A87kozvxrchzQSOlNsK0ruOSjyl8lVF-51LSE&s=10', 0);
+(14, 'ziboox', 'Igor', 'box@gmail.com', '6199-02-01', '123', 'https://static.nationalgeographicbrasil.com/files/styles/image_3200/public/75552.webp?w=1600&h=900', 0),
+(15, 'admin', 'admin', 'admin@gmail.com', '1996-05-20', '9645', 'https://static.nationalgeographicbrasil.com/files/styles/image_3200/public/75552.webp?w=1600&h=900', 0);
 
 --
--- Índices para tabelas despejadas
+-- Indexes for dumped tables
 --
 
 --
--- Índices de tabela `t_post`
+-- Indexes for table `t_motivo`
+--
+ALTER TABLE `t_motivo`
+  ADD PRIMARY KEY (`id`);
+
+--
+-- Indexes for table `t_post`
 --
 ALTER TABLE `t_post`
   ADD PRIMARY KEY (`id`);
 
 --
--- Índices de tabela `t_resp`
+-- Indexes for table `t_resp`
 --
 ALTER TABLE `t_resp`
   ADD PRIMARY KEY (`id`);
 
 --
--- Índices de tabela `t_user`
+-- Indexes for table `t_user`
 --
 ALTER TABLE `t_user`
   ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `nick_unico` (`nick`);
 
 --
--- AUTO_INCREMENT para tabelas despejadas
+-- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT de tabela `t_post`
+-- AUTO_INCREMENT for table `t_motivo`
+--
+ALTER TABLE `t_motivo`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `t_post`
 --
 ALTER TABLE `t_post`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT de tabela `t_resp`
+-- AUTO_INCREMENT for table `t_resp`
 --
 ALTER TABLE `t_resp`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT de tabela `t_user`
+-- AUTO_INCREMENT for table `t_user`
 --
 ALTER TABLE `t_user`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
