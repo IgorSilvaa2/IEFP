@@ -1,13 +1,5 @@
-<?php
-session_start();
-
-if (!isset($_SESSION['id'])) {
-    header("Location: index.html");
-    exit();
-}
-?>
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
     <meta http-equiv="refresh" content="3;login2.php">
     <meta charset="UTF-8">
@@ -18,61 +10,24 @@ if (!isset($_SESSION['id'])) {
 <body>
     <h1>Forum dos Programadores - BA</h1>
     <h2>Editar Perfil</h2>
-
     <?php
     $ligacao = mysqli_connect("127.0.0.1", "root", "", "bd_forum");
-
-    if (!$ligacao) {
-        die("Erro na ligação: " . mysqli_connect_error());
+    if(!$ligacao) {
+        die("Erro na ligação" . mysqli_connect_error());
     }
-
-    $id = (int) $_SESSION['id'];
-    $nick = $_POST['nick'];
-    $nome = $_POST['nome'];
-    $email = $_POST['email'];
-    $data_nasc = $_POST['data_nasc'];
-    $pass = $_POST['pass'];
-    $foto = $_POST['foto'];
-
-    $sql = "UPDATE t_user SET
-            nick = ?,
-            nome = ?,
-            email = ?,
-            data_nasc = ?,
-            pass = ?,
-            foto = ?
-            WHERE id = ? AND apagado = 0";
-
-    $stmt = $ligacao->prepare($sql);
-
-    $stmt->bind_param(
-        "ssssssi",
-        $nick,
-        $nome,
-        $email,
-        $data_nasc,
-        $pass,
-        $foto,
-        $id
-    );
-
-    try {
-        if ($stmt->execute()) {
-            $_SESSION['nick'] = $nick;
-            echo "<h4>Registo editado com sucesso!</h4>";
-        } else {
-            echo "<h4>Ocorreu um erro ao editar o perfil!</h4>";
-        }
-    } catch (mysqli_sql_exception $e) {
-        echo "<h4>Não foi possível editar o perfil!</h4>";
+   
+    $sql = "UPDATE t_user SET nome = ('$_POST[nick]', '$_POST[nome]', '$_POST[email]', '$_POST[data_nasc]', '$_POST[pass]', '$_POST[foto]') WHERE id = '$_POST[id]'";
+    //echo $sql;
+    if(mysqli_query($ligacao, $sql)) {
+        echo "<h4>Registo editado com sucesso!</h4>";
     }
-
-    $stmt->close();
+    else
+        echo "<h4>Ocorreu um erro na inserção de dados!</h4>";
     mysqli_close($ligacao);
     ?>
-
     <h2>Aguarde que vai ser redirecionado</h2>
     <br><br>
-    <a href="login2.php">Voltar ao menu</a>
+    <input type="button" value="Voltar ao menu" onclick="window.history.go(-2);">
+    <a href="login2.php" target="self">Voltar</a>
 </body>
 </html>

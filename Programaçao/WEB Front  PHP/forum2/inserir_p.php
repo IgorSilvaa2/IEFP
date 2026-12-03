@@ -7,7 +7,7 @@ include 'includes/valida.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Forum dos Programadores - BA</title>
+    <title>Forum dos Programadores - IS</title>
 </head>
 <body>
     <h1>Inserir Posts - BA</h1>

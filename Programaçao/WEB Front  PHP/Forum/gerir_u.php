@@ -8,7 +8,7 @@
 </head>
 <body>
     <h1>Forum dos Programadores - BA</h1>
-    <h2>Gerir Utilizadores</h2>
+    <h2>Gerir Utilizazdores</h2>
     <?php
     session_start();
     //criar a variavel ligação (ip do servidor, user, password, database)

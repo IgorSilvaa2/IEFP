@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Forum dos Programadores - BA</title>
+    <title>Forum dos Programadores - IS</title>
 </head>
 <body>
-    <h1>Forum dos Programadores - BA</h1>
+    <h1>Forum dos Programadores - IS</h1>
     <h2>Registo de Utilizadores</h2>
     <?php
     //criar a variavel ligação (ip do servidor, user, password, database)
