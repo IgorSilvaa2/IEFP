@@ -7,7 +7,7 @@ public class Aluno {
     private String email;
     private int idade;
 
-    // Getters e Setters dosatributos
+    // Getters e Setters dos atributos
     public int getId() {
         return id;
     }
