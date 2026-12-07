@@ -1,33 +1,120 @@
-<?
+<?php
 include 'includes/valida_admin.php';
 ?>
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-PT">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <title>Forum dos Programadores - IS</title>
 </head>
+
 <body>
     <h1>Forum dos Programadores - IS</h1>
     <h2>Alterar Conta</h2>
+
     <?php
-    
+
     include 'includes/liga_bd.php';
-   
-    $sql = "UPDATE t_user SET nome = ('$_POST[nick]', '$_POST[nome]', '$_POST[email]', '$_POST[data_nasc]', '$_POST[pass]', '$_POST[foto]') WHERE id = '$_POST[id]'";
-    //echo $sql;
-    if(mysqli_query($ligacao, $sql)) {
-        echo "<h4>Registo alterado com sucesso!</h4>";
+
+    // Receber os dados do formulário
+    $id = (int) ($_POST['id'] ?? 0);
+    $nick = trim($_POST['nick'] ?? '');
+    $nome = $_POST['nome'] ?? '';
+    $email = $_POST['email'] ?? '';
+    $data_nasc = $_POST['data_nasc'] ?? '';
+    $pass = $_POST['pass'] ?? '';
+    $foto = $_POST['foto'] ?? '';
+
+    // Validar os campos obrigatórios
+    if (
+        $id <= 0 || $nick === '' || $nome === '' ||
+        $email === '' || $data_nasc === ''
+    ) {
+
+        echo "<h4>Dados inválidos ou incompletos!</h4>";
+
+        // Impedir que outro utilizador receba o nickname admin
+    } elseif (
+        strcasecmp($nick, "admin") == 0 &&
+        $id !== (int) $_SESSION['id']
+    ) {
+
+        echo "<h4>Este nickname está reservado!</h4>";
+
+        // Impedir a alteração do nickname do administrador
+    } elseif (
+        $id === (int) $_SESSION['id'] &&
+        $nick !== 'admin'
+    ) {
+
+        echo "<h4>O nickname do administrador não pode ser alterado!</h4>";
+
+    } else {
+
+        // Proteger a nova password, caso seja preenchida
+        $pass = $pass === '' ? null : password_hash($pass, PASSWORD_DEFAULT);
+
+        // Preparar a instrução SQL
+        $sql = "UPDATE t_user SET
+                nick = ?,
+                nome = ?,
+                email = ?,
+                data_nasc = ?,
+                pass = COALESCE(?, pass),
+                foto = ?
+                WHERE id = ?";
+
+        try {
+
+            $stmt = mysqli_prepare($ligacao, $sql);
+
+            mysqli_stmt_bind_param(
+                $stmt,
+                "ssssssi",
+                $nick,
+                $nome,
+                $email,
+                $data_nasc,
+                $pass,
+                $foto,
+                $id
+            );
+
+            if (mysqli_stmt_execute($stmt)) {
+
+                if (mysqli_stmt_affected_rows($stmt) > 0) {
+                    echo "<h4>Registo alterado com sucesso!</h4>";
+                } else {
+                    echo "<h4>Nenhuma alteração efetuada!</h4>";
+                }
+
+            } else {
+
+                echo "<h4>Erro ao alterar o registo!</h4>";
+
+            }
+
+            mysqli_stmt_close($stmt);
+
+        } catch (mysqli_sql_exception $e) {
+
+            echo "<h4>Não foi possível alterar o registo!</h4>";
+
+        }
     }
-    else
-        echo "<h4>Ocorreu um erro na inserção de dados!</h4>";
+
     mysqli_close($ligacao);
+
     ?>
-    <h2>Aguarde que vai ser redirecionado</h2>
+
     <br><br>
-    <input type="button" value="Voltar ao menu" onclick="window.history.go(-2);">
-    <a href="gerir_u.php" target="self">Voltar</a>
+
+    <a href="gerir_u.php">Voltar</a>
+
 </body>
+
 </html>

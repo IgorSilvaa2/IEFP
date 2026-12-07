@@ -1,13 +1,16 @@
- <?php
-    $servidor="localhost";
-    $utilizador="root";
-    $senha="";
-    $bd="bd_forum";
-    //criar a variavel ligacao (1º ip do servidor, 2º nome do utilizador)
-    // (3º senha por defeito vazia, e 4º nome da base de dados)   
-    $ligacao = mysqli_connect($servidor,$utilizador,$senha,$bd);
-    // tento executar a ligação ao meu servidor
-    if ($ligacao->connect_error)
-        die(mysqli_error($ligacao));
- ?>
+<?php
 
+$servidor = "localhost";
+$utilizador = "root";
+$senha = "";
+$bd = "bd_forum";
+
+// Ligação à base de dados
+$ligacao = mysqli_connect($servidor, $utilizador, $senha, $bd);
+
+// Verificar a ligação
+if (!$ligacao) {
+    die("Erro na ligação: " . mysqli_connect_error());
+}
+
+mysqli_set_charset($ligacao, "utf8mb4");

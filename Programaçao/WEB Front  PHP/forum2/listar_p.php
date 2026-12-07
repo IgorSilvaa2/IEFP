@@ -1,8 +1,9 @@
 <?php
-include 'includes/valida.php';
+require 'includes/valida.php';
 ?>
+
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 
 <head>
     <meta charset="UTF-8">
@@ -16,59 +17,133 @@ include 'includes/valida.php';
     <h2>Listar Posts</h2>
 
     <?php
+
     include 'includes/liga_bd.php';
 
-    $tema = "SELECT DISTINCT(tema) FROM t_post WHERE apagado=0 ORDER BY tema";
-    echo "<form action='listar_p.php' method='get'>";
+    // Proteger os dados apresentados no HTML
+    function proteger($valor)
+    {
+        return htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8');
+    }
+
+    // Receber o tema selecionado
+    $tema_selecionado = $_GET['tema'] ?? 'Todos';
+
+    if (!is_string($tema_selecionado)) {
+        $tema_selecionado = 'Todos';
+    }
+
+    // Consultar os temas disponíveis
+    $tema = "SELECT DISTINCT tema FROM t_post
+             WHERE apagado = 0 ORDER BY tema";
+
+    $res_tema = mysqli_query($ligacao, $tema);
+
+    echo "<form action='listar_p.php' method='GET'>";
     echo "<select name='tema'>";
     echo "<option value='Todos'>Todos</option>";
 
-    $res_tema = mysqli_query($ligacao, $tema) or die(mysqli_error($ligacao));
-
     while ($linha_res = mysqli_fetch_assoc($res_tema)) {
-        echo "<option value='" . $linha_res['tema'] . "'>" . $linha_res['tema'] . "</option>";
+
+        $selecionado = $linha_res['tema'] === $tema_selecionado
+            ? 'selected' : '';
+
+        echo "<option value='" . proteger($linha_res['tema']) .
+            "' " . $selecionado . ">" .
+            proteger($linha_res['tema']) . "</option>";
     }
-    echo "</select><input type='submit' value='Filtrar'></form>";
 
-    // Garante que existe um valor padrão caso abra a página direto sem clicar em Filtrar
-    $tema_selecionado = isset($_GET['tema']) ? mysqli_real_escape_string($ligacao, $_GET['tema']) : 'Todos';
+    echo "</select>";
+    echo "<input type='submit' value='Filtrar'>";
+    echo "</form>";
 
-    if (strcmp($tema_selecionado, 'Todos') == 0) {
-        $sql = "SELECT * FROM t_post WHERE apagado = 0";
+    // Consultar os posts e os respetivos autores
+    $sql = "SELECT t_post.*, t_user.nick
+            FROM t_post
+            LEFT JOIN t_user ON t_post.id_user = t_user.id
+            WHERE t_post.apagado = 0";
+
+    // Verificar se foi selecionado um tema específico
+    if ($tema_selecionado !== 'Todos') {
+
+        $sql .= " AND t_post.tema = ?";
+
+        $stmt = mysqli_prepare($ligacao, $sql);
+
+        mysqli_stmt_bind_param($stmt, "s", $tema_selecionado);
+
     } else {
-        $sql = "SELECT * FROM t_post WHERE apagado = 0 AND tema = '" . $tema_selecionado . "'";
+
+        $stmt = mysqli_prepare($ligacao, $sql);
+
     }
 
-    $resultado = mysqli_query($ligacao, $sql) or die(mysqli_error($ligacao));
+    mysqli_stmt_execute($stmt);
+
+    $resultado = mysqli_stmt_get_result($stmt);
+
     $numreg = 0;
 
+    // Percorrer todos os posts encontrados
     while ($linha = mysqli_fetch_assoc($resultado)) {
-        echo "<h3>Id: " . $linha['id'] . "</h3>";
-        echo "<b>Tema:</b> " . $linha['tema'] . "<br>";
-        echo "<b>Título:</b> " . $linha['titulo'] . "<br>";
-        echo "<b>Texto:</b> " . $linha['texto'] . "<br>";
-        echo "<b>Foto:</b><br> <img src='" . $linha['foto'] . "' height='100'><br>";
 
-        $sql2 = "SELECT * FROM t_user WHERE id = " . $linha['id_user'];
-        $resultado2 = mysqli_query($ligacao, $sql2) or die(mysqli_error($ligacao));
-        $linha2 = mysqli_fetch_assoc($resultado2);
-        
-        echo "<h3>Nick: " . $linha2['nick'] . "</h3>";
+        echo "<h3>Id: " . proteger($linha['id']) . "</h3>";
+
+        echo "<b>Tema:</b> " . proteger($linha['tema']) . "<br>";
+        echo "<b>Título:</b> " . proteger($linha['titulo']) . "<br>";
+        echo "<b>Texto:</b> " . proteger($linha['texto']) . "<br>";
+
+        // Apresentar a imagem apenas se existir um endereço
+        if (!empty($linha['foto'])) {
+
+            echo "<b>Foto:</b><br><img src='" .
+                proteger($linha['foto']) .
+                "' height='100'><br>";
+
+        }
+
+        // Apresentar o autor do post
+        echo "<h3>Nick: " .
+            proteger($linha['nick'] ?? 'Desconhecido') .
+            "</h3>";
+
         ?>
+
         <form action="inserir_r.php" method="POST">
-            <input type="hidden" value="<?php echo $linha['id']; ?>" name="id_post"><br>
+
+            <input type="hidden" name="id_post" value="<?php echo (int) $linha['id']; ?>">
+
+            <br>
+
             <input type="submit" value="Ver Respostas / Responder">
+
         </form>
+
         <?php
+
         echo "<hr>";
-        $numreg = $numreg + 1;
+
+        $numreg++;
     }
+
+    // Verificar se existem posts
+    if ($numreg == 0) {
+
+        echo "<h4>Nenhum post encontrado!</h4>";
+
+    }
+
     echo "N. de Postagens > " . $numreg;
+
+    mysqli_stmt_close($stmt);
     mysqli_close($ligacao);
+
     ?>
 
     <br><br>
-    <input type="button" value="Voltar ao menu" onclick="window.location.href='login2.php';">
+
+    <input type="button" value="Voltar ao Menu" onclick="window.location.href='login2.php';">
+
 </body>
 
 </html>

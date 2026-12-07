@@ -1,7 +1,17 @@
+<?php
+session_start();
+
+// Limpar as variáveis de sessão
+$_SESSION = array();
+
+// Terminar a sessão
+session_destroy();
+?>
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
-    <meta http-equiv="refresh" content="3;login2.php">
+    <meta http-equiv="refresh" content="3;url=index.html">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
@@ -10,13 +20,11 @@
 <body>
     <h1>Forum dos Programadores - IS</h1>
     <h2>Terminar Sessão</h2>
-    <?php
-    session_start();
-    $SESSTION = array();
-    session_destroy();
-    ?>
+
     <h2>Sessão terminada com sucesso!</h2>
     <br><br>
-    <input type="button" value="Sair" onclick="window.open('index.html','_self');">
+
+    <input type="button" value="Sair"
+        onclick="window.open('index.html', '_self');">
 </body>
 </html>

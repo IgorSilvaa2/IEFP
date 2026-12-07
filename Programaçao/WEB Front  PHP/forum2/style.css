@@ -374,4 +374,86 @@ body > form:has(input[type="hidden"]) input[type="submit"] {
         width: 100%;
         margin: 6px 0;
     }
+
+    
+}
+
+/* =========================================
+   CORREÇÃO DA PÁGINA DE LOGIN
+   ========================================= */
+
+body:has(> img[src*="capa"]) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: calc(100% - 32px);
+    max-width: 760px;
+    min-height: 100vh;
+
+    margin: 0 auto;
+    padding: 32px 0;
+    gap: 18px;
+}
+
+/* Título */
+body:has(> img[src*="capa"]) > h1 {
+    width: 100%;
+    margin: 0 0 8px;
+    text-align: center;
+}
+
+/* Imagem de capa */
+body:has(> img[src*="capa"]) > img {
+    display: block;
+    width: 100%;
+    max-width: 600px;
+    max-height: 340px;
+
+    margin: 0 auto;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Formulário de login */
+body:has(> img[src*="capa"]) > form {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 28px;
+}
+
+/* Botão de entrar */
+body:has(> img[src*="capa"]) > form input[type="submit"],
+body:has(> img[src*="capa"]) > form button {
+    display: block;
+    width: 100%;
+    margin: 12px 0 0;
+}
+
+/* Criar conta */
+body:has(> img[src*="capa"]) > p {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 16px;
+    text-align: center;
+}
+
+/* Remove quebras de linha desnecessárias */
+body:has(> img[src*="capa"]) > br {
+    display: none;
+}
+
+/* Responsividade */
+@media (max-width: 720px) {
+    body:has(> img[src*="capa"]) {
+        padding: 24px 0;
+        gap: 14px;
+    }
+
+    body:has(> img[src*="capa"]) > form {
+        padding: 20px;
+    }
 }

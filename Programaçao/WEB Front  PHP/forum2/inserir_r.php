@@ -1,79 +1,149 @@
 <?php
 include 'includes/valida.php';
 ?>
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-PT">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
     <title>Forum dos Programadores - IS</title>
 </head>
+
 <body>
     <h1>Forum dos Programadores - IS</h1>
     <h2>Responder Posts</h2>
+
     <?php
-    
+
     include 'includes/liga_bd.php';
-    
-    $sql = "SELECT * FROM t_post WHERE id =" . $_POST['id_post'];
-    
-    $resultado = mysqli_query($ligacao, $sql) or die (mysqli_error($ligacao));
 
-    $numreg = 0;
-    
-    $linha = mysqli_fetch_assoc($resultado);
-    echo "Id: " . $linha['id'] . "<br><br>";
-    echo "Tema: " . $linha['tema'] . "<br>";
-    echo "Título: " . $linha['titulo'] . "<br>";
-    echo "Texto: " . $linha['texto'] . "<br>";
-    echo "Foto:<br> <img src='" . $linha['foto'] . "' height=100'><br>";
-    
-    $sql2 = "SELECT * FROM t_user WHERE id =" .$linha['id_user'];
-    
-    $resultado2 = mysqli_query($ligacao, $sql2) or die (mysqli_error($ligacao));
-    
-    $linha2 = mysqli_fetch_assoc($resultado2);
-    echo "Nick: " . $linha2['nick'] . "<br><br>";
-    $numresp = 0;
-
-    $sql3 = "SELECT * FROM t_resp WHERE apagado = 0 AND id_post =" . $linha['id'];
-    
-    $resultado3 = mysqli_query($ligacao, $sql3) or die (mysqli_error($ligacao));
-
-    echo "<table width='80%' align='center' border='1'>";
-    
-    while($linha3 = mysqli_fetch_assoc($resultado3)) {
-        echo  "<tr><td>" .$linha3['texto'] . "</td>";
-        echo "<td><img src='" . $linha3['foto'] . "' height=100'></td>";
-                
-        $sql4 = "SELECT * FROM t_user WHERE id =" .$linha3['id_user'];
-    
-        $resultado4 = mysqli_query($ligacao, $sql4) or die (mysqli_error($ligacao));
-    
-        $linha4 = mysqli_fetch_assoc($resultado4);
-        echo "<td>" . $linha4['nick'] . "</td></tr>";
-        $numresp++;
+    // Proteger os dados apresentados no HTML
+    function proteger($valor)
+    {
+        return htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8');
     }
-    echo "<tr><td colspan='3' align='center'> Total de respostas: " . $numresp . "</td></tr>";
-    echo "</table>";
-    //fim das respostas
-    ?>
-    <h2>Responder ao Post</h2>
-    <form action="inserir_r2.php" method="POST" name="f1">
-        <input type="hidden" size="20" maxlength="20" name="id_user" readonly value="<?php echo $_SESSION['id']?>">
-        <input type="hidden" name="id_post" readonly value="<?php echo $linha['id']?>">
 
-        Texto: <textarea cols="80" rows="4" name="texto"></textarea>
-        Foto(url): <textarea cols="80" rows="4" name="foto"></textarea>
-        <br><br>
-        <input type="submit" value="Responder">
-        <input type="reset" value="Limpar">
-        <input type="button" value="Voltar" onclick="window.history.go(-1);">
-    </form>
-    <?php
+    // Receber o identificador do post
+    $id_post = (int) ($_POST['id_post'] ?? 0);
+
+    // Procurar o post e o respetivo autor
+    $sql = "SELECT t_post.*, t_user.nick
+            FROM t_post
+            LEFT JOIN t_user ON t_post.id_user = t_user.id
+            WHERE t_post.id = ? AND t_post.apagado = 0";
+
+    $stmt = mysqli_prepare($ligacao, $sql);
+    mysqli_stmt_bind_param($stmt, "i", $id_post);
+    mysqli_stmt_execute($stmt);
+
+    $resultado = mysqli_stmt_get_result($stmt);
+    $linha = mysqli_fetch_assoc($resultado);
+
+    mysqli_stmt_close($stmt);
+
+    // Verificar se o post existe
+    if (!$linha) {
+
+        echo "<h4>Post inexistente ou indisponível!</h4>";
+
+    } else {
+
+        // Apresentar os dados do post
+        echo "Id: " . proteger($linha['id']) . "<br><br>";
+        echo "Tema: " . proteger($linha['tema']) . "<br>";
+        echo "Título: " . proteger($linha['titulo']) . "<br>";
+        echo "Texto: " . proteger($linha['texto']) . "<br>";
+
+        if (!empty($linha['foto'])) {
+            echo "Foto:<br><img src='" .
+                proteger($linha['foto']) .
+                "' height='100'><br>";
+        }
+
+        echo "Nick: " . proteger($linha['nick'] ?? 'Desconhecido');
+        echo "<br><br>";
+
+        // Procurar as respostas e os respetivos autores
+        $sql2 = "SELECT t_resp.*, t_user.nick
+                 FROM t_resp
+                 LEFT JOIN t_user ON t_resp.id_user = t_user.id
+                 WHERE t_resp.apagado = 0 AND t_resp.id_post = ?";
+
+        $stmt2 = mysqli_prepare($ligacao, $sql2);
+        mysqli_stmt_bind_param($stmt2, "i", $id_post);
+        mysqli_stmt_execute($stmt2);
+
+        $resultado2 = mysqli_stmt_get_result($stmt2);
+
+        $numresp = 0;
+
+        echo "<table width='80%' align='center' border='1'>";
+
+        while ($linha2 = mysqli_fetch_assoc($resultado2)) {
+
+            echo "<tr>";
+            echo "<td>" . proteger($linha2['texto']) . "</td>";
+
+            echo "<td>";
+
+            if (!empty($linha2['foto'])) {
+                echo "<img src='" .
+                    proteger($linha2['foto']) .
+                    "' height='100'>";
+            }
+
+            echo "</td>";
+
+            echo "<td>" .
+                proteger($linha2['nick'] ?? 'Desconhecido') .
+                "</td>";
+
+            echo "</tr>";
+
+            $numresp++;
+        }
+
+        echo "<tr><td colspan='3' align='center'>
+              Total de respostas: " . $numresp . "</td></tr>";
+
+        echo "</table>";
+
+        mysqli_stmt_close($stmt2);
+
+        ?>
+
+        <h2>Responder ao Post</h2>
+
+        <form action="inserir_r2.php" method="POST" name="f1">
+
+            <input type="hidden" name="id_post" value="<?php echo $id_post; ?>">
+
+            Texto:
+            <textarea cols="80" rows="4" name="texto" maxlength="300" required></textarea>
+
+            Foto (URL):
+            <textarea cols="80" rows="4" name="foto" maxlength="300"></textarea>
+
+            <br><br>
+
+            <input type="submit" value="Responder">
+            <input type="reset" value="Limpar">
+
+        </form>
+
+        <?php
+    }
+
     mysqli_close($ligacao);
     ?>
 
+    <br><br>
+
+    <input type="button" value="Voltar" onclick="window.location.href='listar_p.php';">
+
 </body>
+
 </html>

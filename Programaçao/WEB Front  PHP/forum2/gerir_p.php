@@ -1,8 +1,8 @@
-<?
-include 'includes/valida_admin.php';
+<?php
+require 'includes/valida_admin.php';
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-PT">
 
 <head>
     <meta charset="UTF-8">
@@ -15,56 +15,73 @@ include 'includes/valida_admin.php';
     <h1>Forum dos Programadores - IS</h1>
     <h2>Gerir Posts</h2>
     <?php
+    require 'includes/liga_bd.php';
 
-    include 'includes/liga_bd.php';
+    // Proteger os dados apresentados no HTML
+    function proteger($valor)
+    {
+        return htmlspecialchars((string) $valor, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    }
 
-    $sql = "SELECT * FROM t_post";
+    // Consultar os motivos administrativos uma única vez
+    $sqlMotivos = "SELECT id, motivo FROM t_motivo WHERE id BETWEEN 2 AND 6 ORDER BY id";
+    $resultadoMotivos = mysqli_query($ligacao, $sqlMotivos);
+    $motivos = [];
+    while ($motivo = mysqli_fetch_assoc($resultadoMotivos)) {
+        $motivos[] = $motivo;
+    }
 
-    $resultado = mysqli_query($ligacao, $sql) or die(mysqli_error($ligacao));
-
+    // Consultar os posts e respetivos autores
+    $sql = "SELECT t_post.*, t_user.nick FROM t_post
+            LEFT JOIN t_user ON t_post.id_user = t_user.id";
+    $resultado = mysqli_query($ligacao, $sql);
     $numreg = 0;
 
-    //repete este ciclo enquanto houver linhas
     while ($linha = mysqli_fetch_assoc($resultado)) {
-        echo "<h3>Id: " . $linha['id'] . "</h3>";
-        echo "<b>Tema:</b> " . $linha['tema'] . "<br>";
-        echo "<b>Título:</b> " . $linha['titulo'] . "<br>";
-        echo "<b>Texto:</b> " . $linha['texto'] . "<br>";
-        echo "<b>Foto:</b><br> <img src='" . $linha['foto'] . "' height='100'><br>";
+        $id = (int) $linha['id'];
+        $estado = (int) $linha['apagado'];
+        echo "<h3>Id: " . $id . "</h3>";
+        echo "<b>Tema:</b> " . proteger($linha['tema']) . "<br>";
+        echo "<b>Título:</b> " . proteger($linha['titulo']) . "<br>";
+        echo "<b>Texto:</b> " . proteger($linha['texto']) . "<br>";
+        if (!empty($linha['foto'])) {
+            echo "<b>Foto:</b><br><img src='" . proteger($linha['foto']) . "' height='100' alt='Foto do post'><br>";
+        }
+        echo "<h3>Nick: " . proteger($linha['nick'] ?? 'Desconhecido') . "</h3>";
 
-
-        $sql2 = "SELECT * FROM t_user WHERE id =" . $linha['id_user'];
-
-        $resultado2 = mysqli_query($ligacao, $sql2) or die(mysqli_error($ligacao));
-        $linha2 = mysqli_fetch_assoc($resultado2);
-        echo "<h3>Nick: " . $linha2['nick'] . "</h3>";
-
-        if ($linha['apagado'] == 0) {
-            echo "<form action='bloquear_padmin.php' method='POST'>";
-            echo "<input type='hidden' name='id' value='" . $linha['id'] . "'>";
-            echo "Motivo: <select name='motivo'>";
-
-            $sql3 = "SELECT * FROM t_motivo";
-            $resultado3 = mysqli_query($ligacao, $sql3) or die(mysqli_error($ligacao));
-
-            while ($linha3 = mysqli_fetch_assoc($resultado3)) {
-                echo "<option value='" . $linha3['id'] . "'>" . $linha3['motivo'] . "</option>";
-            }
-            echo "</select><br><br>"; // Feche o select aqui!
-            echo "<input type='submit' value='Bloquear'></form>";
-        } else {
-            echo "<form action='recuperar_p.php' method='POST'>";
-            echo "<input type='hidden' name='id' value='" . $linha['id'] . "'>";
-            echo "<input type='submit' value='Recuperar'></form>";
+        if ($estado === 0) {
+            ?>
+            <form action="bloquear_padmin.php" method="POST">
+                <input type="hidden" name="id" value="<?php echo $id; ?>">
+                Motivo: <select name="motivo" required>
+                    <?php foreach ($motivos as $motivo) { ?>
+                        <option value="<?php echo (int) $motivo['id']; ?>"><?php echo proteger($motivo['motivo']); ?></option>
+                    <?php } ?>
+                </select><br><br>
+                <input type="submit" value="Bloquear">
+            </form>
+            <?php
+        } elseif ($estado >= 2 && $estado <= 6) {
+            ?>
+            <form action="recuperar_padmin.php" method="POST">
+                <input type="hidden" name="id" value="<?php echo $id; ?>">
+                <input type="submit" value="Recuperar">
+            </form>
+            <?php
+        } elseif ($estado === 1) {
+            echo "<p>Post eliminado pelo utilizador.</p>";
         }
         echo "<hr>";
         $numreg++;
+    }
+    if ($numreg === 0) {
+        echo "<h4>Nenhum post encontrado!</h4>";
     }
     echo "Total de Registos > " . $numreg;
     mysqli_close($ligacao);
     ?>
     <br><br>
-    <input type="button" value="Voltar ao Menu" onclick="window.open('login2.php', '_self')">
+    <input type="button" value="Voltar ao Menu" onclick="window.location.href='login2.php';">
 </body>
 
 </html>
