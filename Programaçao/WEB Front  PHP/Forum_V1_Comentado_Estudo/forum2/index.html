@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<!-- ESTUDO | Entrada pública: O formulário envia nick e pass por POST ao login.php. O atributo name identifica o campo recebido pelo PHP. -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Forum dos Programadores - IS</title>
+</head>
+<body>
+    <h1>Forum dos Programadores - IS</h1>
+    <img src="assets/pics/capa.jpeg" width="400" alt="imagem da capa"><br><br>
+    <!-- action indica o destino; method POST envia os campos pelo corpo do pedido. -->
+    <form action="login.php" method="post">
+        Nick:
+        <input type="text" name="nick" maxlength="20" size="20" required><br><br>
+        Senha:
+        <input type="password" name="pass" maxlength="20" size="20" required><br><br>
+        <input type="submit" value="Entrar">
+    </form>
+    
+    <p><a href="registar.html">Criar Conta</a></p>
+</body>
+</html>
