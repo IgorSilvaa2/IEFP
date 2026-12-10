@@ -1,0 +1,11 @@
+FÓRUM V1 — CÓPIA DE ESTUDO
+
+1. Abre Apostila_Interativa_Forum.html no navegador (não necessita de internet).
+2. Abre a pasta forum2 no VS Code. Os comentários novos começam por ESTUDO.
+3. Para testar, segue a lição 1 com XAMPP e uma BD local vazia.
+
+A versão original foi preservada. A única mudança funcional nesta cópia é includes/liga_bd.php: configuração local localhost/root/password vazia/bd_forum, para não transportar credenciais do alojamento. O ZIP de origem ainda continha o nome remoto antigo com _bd_forum; no alojamento, confirma o nome real no painel (terminava em _forum durante os testes). Não envies a configuração local para o InfinityFree.
+
+O SQL original contém as quatro tabelas e seis motivos, mas não contém contas, posts ou respostas. Os diagramas e imagens originais foram preservados. Não envies esta apostila, o SQL ou os diagramas para a pasta pública do alojamento.
+
+Validação: 33/33 ficheiros PHP passaram php -l; o JavaScript passou node --check; os tokens PHP sem comentários e espaços são iguais aos originais, exceto a configuração local. Não foi realizado teste MySQL em execução. Esta versão ainda tem melhorias pendentes (CSRF, chaves estrangeiras, validações e imagem padrão).

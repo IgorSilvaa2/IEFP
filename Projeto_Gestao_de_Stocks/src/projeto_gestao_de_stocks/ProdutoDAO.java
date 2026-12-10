@@ -84,9 +84,8 @@ public class ProdutoDAO {
         return lista;
     }
 
-        // METODO PARA PESQUISAR PRODUTO
-
-    public Produto pesquisarProduto(int id) {
+    // METODO PARA PESQUISAR PRODUTO
+    public Produto pesquisarProduto(int id) throws SQLException {
 
         String sql = "SELECT * FROM produtos WHERE id = ?";
 
@@ -109,11 +108,72 @@ public class ProdutoDAO {
             }
 
         } catch (SQLException e) {
-
-            System.out.println("Erro ao consultar a base de dados: " + e.getMessage());
+            throw e;
         }
         return null;
 
     }
 
+    // METODO PARA ALTERAR PRODUTO
+    public boolean alterarProduto(Produto p) {
+        String sql = "UPDATE produtos "
+                + "SET nome = ?, descricao = ?,preco=?, quantidade=? "
+                + "WHERE id =?";
+
+        try (Connection con = LigacaoBD.ligar(); PreparedStatement ps = con.prepareStatement(sql)) {
+
+            //preenchendo os 5 parametros para a instrução 
+            ps.setString(1, p.getNome());
+
+            ps.setString(2, p.getDescricao());
+
+            ps.setDouble(3, p.getPreco());
+
+            ps.setInt(4, p.getQuantidade());
+
+            ps.setInt(5, p.getId());
+
+            // Executa a instrução SQL na base de dados e retorna a quantidade de registos alterados.
+            // Esse valor é guardado na variável linhas.
+            int linhas = ps.executeUpdate();
+
+            //verifica e devolve true ou false para dizer o optionPane se foi ou nao
+            if (linhas > 0) {
+                // Apresenta a quantidade de registos alterados.
+                System.out.println(linhas + " registo alterado.");
+                return true;
+            } else {
+                return false;
+            }
+        } catch (SQLException e) {
+
+            System.out.println("Erro ao alterar a base de dados: " + e.getMessage());
+        }
+        return false;
+    }
+
+    // METODO PARA ELIMINAR PRODUTO
+    public boolean eliminarProduto(int id) {
+        String sql = "DELETE FROM produtos WHERE id =?";
+
+        try (Connection con = LigacaoBD.ligar(); PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+
+            int linhas = ps.executeUpdate();
+
+            //verifica e devolve true ou false para dizer o optionPane se foi ou nao
+            if (linhas > 0) {
+                // Apresenta a quantidade de registos deletados.
+                System.out.println(linhas + " registo deeletado.");
+                return true;
+            } else {
+                return false;
+            }
+        } catch (SQLException e) {
+
+            System.out.println("Erro ao deletar a base de dados: " + e.getMessage());
+        }
+        return false;
+    }
 }
