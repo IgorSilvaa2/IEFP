@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!-- Permite deslizar verticalmente pelo conteúdo -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <!-- Organiza os componentes na vertical -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+
+        <!-- ====================================== -->
+        <!-- 1. TÍTULO PRINCIPAL                    -->
+        <!-- ====================================== -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="11dp"
+            android:gravity="center"
+            android:text="Multimédia"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+
+        <!-- ====================================== -->
+        <!-- 2. SELEÇÃO DE IMAGEM                   -->
+        <!-- ====================================== -->
+
+        <!-- Apresenta a imagem selecionada na galeria.
+             fitCenter mantém as proporções da imagem. -->
+
+        <ImageView
+            android:id="@+id/imgSelecionada"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginTop="16dp"
+            android:background="#E0E0E0"
+            android:contentDescription="Imagem selecionada"
+            android:scaleType="fitCenter" />
+
+        <!-- Botão responsável por abrir a galeria -->
+
+        <Button
+            android:id="@+id/btnImagem"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:text="Escolher Imagem" />
+
+
+        <!-- ====================================== -->
+        <!-- 3. REPRODUÇÃO DE ÁUDIO                 -->
+        <!-- ====================================== -->
+
+        <!-- Título da secção de áudio -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="11dp"
+            android:gravity="center"
+            android:text="Reproduzir Áudio"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <!-- Botão para iniciar ou retomar a música -->
+
+        <Button
+            android:id="@+id/btnTocarMusica"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:text="Tocar Música" />
+
+        <!-- Botão para pausar a música -->
+
+        <Button
+            android:id="@+id/btnPausarMusica"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:text="Pausar Música" />
+
+
+        <!-- ====================================== -->
+        <!-- 4. REPRODUÇÃO DE VÍDEO                 -->
+        <!-- ====================================== -->
+
+        <!-- Título da secção de vídeo -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="11dp"
+            android:gravity="center"
+            android:text="Reproduzir Vídeo"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <!-- Componente responsável por apresentar o vídeo -->
+
+        <VideoView
+            android:id="@+id/videoView"
+            android:layout_width="match_parent"
+            android:layout_height="600dp"
+            android:layout_marginTop="16dp"
+            android:layout_gravity="center_horizontal"
+            />
+
+        <!-- Botão para iniciar ou retomar o vídeo -->
+
+        <Button
+            android:id="@+id/btnTocarVideo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:text="Tocar Vídeo" />
+
+        <!-- Botão para pausar o vídeo -->
+
+        <Button
+            android:id="@+id/btnPausarVideo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:text="Pausar Vídeo" />
+
+    </LinearLayout>
+
+</ScrollView>
